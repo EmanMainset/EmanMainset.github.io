@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf8fc">
+    <meta name="description" content="Una galería con todos nuestros recuerdos en imágenes.">
+    <title>Galería | Mis recuerdos en ti</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="page-shell topbar">
+        <a class="wordmark" href="index.html" aria-label="Mis recuerdos en ti, inicio">Mis recuerdos contigo, mi Luz ⭐</a>
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="index.html#recuerdos">Recuerdos</a>
+        </nav>
+    </header>
+
+    <main class="page-shell gallery-page">
+        <div class="gallery-heading">
+            <p class="eyebrow">Instantes que guardamos</p>
+            <h1>Nuestra <span>Galería.</span></h1>
+            <p>Un rincón para volver a cada uno de nuestros momentos.</p>
+        </div>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Foto 1.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Foto 2.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Foto 3.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Foto 4.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Girasol.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Recuerdo 1.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Recuerdo 2.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Recuerdo 3.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/Recuerdo 4.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 1.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 2.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 3.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 4.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 5.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 6.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+            <figure class="gallery-item">
+                <button class="gallery-trigger" type="button" aria-label="Ampliar fotografía">
+                    <img src="img/galeria 7.jpeg" alt="Recuerdo de nuestra historia" loading="lazy">
+                </button>
+            </figure>
+        </div>
+    </main>
+
+    <dialog class="gallery-lightbox" aria-label="Fotografía ampliada">
+        <button class="lightbox-close" type="button" aria-label="Cerrar fotografía ampliada">&times;</button>
+        <img src="" alt="">
+    </dialog>
+
+    <footer>
+        <p>Hecho con amor, Emanuel.</p>
+    </footer>
+    <script>
+        const lightbox = document.querySelector(".gallery-lightbox");
+        const lightboxImage = lightbox.querySelector("img");
+
+        document.querySelectorAll(".gallery-trigger").forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                const image = trigger.querySelector("img");
+                lightboxImage.src = image.currentSrc || image.src;
+                lightboxImage.alt = image.alt;
+                lightbox.showModal();
+            });
+        });
+
+        lightbox.querySelector(".lightbox-close").addEventListener("click", () => {
+            lightbox.close();
+        });
+
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+    </script>
+</body>
+</html>
